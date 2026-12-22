@@ -8,7 +8,7 @@ const html = [
   ['<link rel="canonical" href="https://jmvarela.dev/" />', '<link rel="canonical" href="https://jmvarela.dev/en/" />'],
   ['property="og:url" content="https://jmvarela.dev/"', 'property="og:url" content="https://jmvarela.dev/en/"'],
   ['content="es_AR"', 'content="en_US"'],
-  ['Juan Manuel Varela | Páginas web, automatización, software e IA para empresas', 'Juan Manuel Varela | Websites, automation, software and AI for business'],
+  ['Juan Manuel Varela | Webs, automatización e IA', 'Juan Manuel Varela | Websites, automation and AI'],
   ['Páginas web, tableros, agentes de IA, automatizaciones y sistemas a medida para empresas. Probá las demos en la página y contame qué necesitás.', 'Websites, dashboards, AI agents, automations and custom software for business. Try the live demos and tell me what you need.'],
   ['Juan Manuel Varela, profesional independiente, páginas web, tableros, automatización de procesos, software para empresas, inteligencia artificial, créditos y cobranzas, Python', 'Juan Manuel Varela, freelance developer, websites, dashboards, business process automation, custom software, AI for business, Python'],
   ['Juan Manuel Varela, automatización, software e inteligencia artificial para empresas', 'Juan Manuel Varela, automation, software and artificial intelligence for business'],
