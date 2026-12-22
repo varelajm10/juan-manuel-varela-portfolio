@@ -118,14 +118,35 @@ $('#hrs').onclick=e=>{const b=e.target.closest('button');if(b){h=+b.dataset.j;ve
 $('#book').onclick=()=>{occ[d][h]={n:'Vos',yo:1};const j=h;h=-1;ver(j)};ver();
 }
 
-// ---------- Contacto ----------
+// ---------- Portada: la figura arma lo que el visitante elige ----------
 {
-const t=$('#idea'),KEY='jmv-idea';try{t.value=sessionStorage.getItem(KEY)||''}catch{}
-const arma=()=>{const q=$$('#need [aria-pressed=true]').map(b=>b.textContent[0].toLowerCase()+b.textContent.slice(1));let m='Hola Juan Manuel, vi tu página.';if(q.length)m+=' Me interesa: '+q.join(', ')+'.';if(t.value.trim())m+=' '+t.value.trim();$('#wa').href='https://wa.me/5491130691984?text='+encodeURIComponent(m)};
-$('#need').onclick=e=>{const b=e.target.closest('button');if(b){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');arma()}};
-t.oninput=()=>{try{sessionStorage.setItem(KEY,t.value)}catch{}arma()};arma();
+const box=$('#elige'),ir=$('#heroir'),bs=[...box.children];let vuelta=0,reloj=0;
+const parar=()=>{clearInterval(reloj);bs.forEach(b=>b.classList.remove('on'))};
+box.onclick=e=>{const b=e.target.closest('button');if(!b)return;parar();const o=b.getAttribute('aria-pressed')!=='true';press(box,o?b:null);window.figura?.forma(o?+b.dataset.f:0);ir.href=o?'#'+b.dataset.ir:'#webs';ir.textContent=o?'Ver la demo':'Probar las demos'};
+// una sola ronda de muestra, y se queda quieta
+if(!calmo)reloj=setInterval(()=>{if(document.hidden||scrollY>innerHeight*.4)return;const b=bs[vuelta++];bs.forEach(x=>x.classList.toggle('on',x===b));window.figura?.forma(b?+b.dataset.f:0);if(!b)parar()},4200);
 }
 
+// ---------- Contacto ----------
+{
+const f=$('#cf'),t=$('#idea'),st=$('#cst'),ctx=$('#ctx'),KEY='jmv-idea',desde=Date.now();let ref='';try{t.value=sessionStorage.getItem(KEY)||''}catch{}
+const temas=()=>$$('#need [aria-pressed=true]').map(b=>b.textContent[0].toLowerCase()+b.textContent.slice(1)).join(', ');
+const arma=()=>{const q=temas();let m='Hola Juan Manuel, vi tu página.';if(ref)m+=' Quiero algo como '+ref+'.';if(q)m+=' Me interesa: '+q+'.';if(t.value.trim())m+=' '+t.value.trim();$('#wa').href='https://wa.me/5491130691984?text='+encodeURIComponent(m)};
+window.referencia=r=>{ref=r;ctx.hidden=!r;ctx.firstElementChild.textContent=r?'Algo como '+r:'';arma()};
+ctx.lastElementChild.onclick=()=>{window.referencia('');t.focus()};
+$('#need').onclick=e=>{const b=e.target.closest('button');if(b){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');arma()}};
+$$('#need button').forEach(b=>b.type='button');
+t.oninput=()=>{try{sessionStorage.setItem(KEY,t.value)}catch{}arma()};arma();
+f.addEventListener('input',e=>e.target.removeAttribute('aria-invalid'));
+f.onsubmit=async e=>{e.preventDefault();const n=$('#cn'),m=$('#ce'),mal=[];
+ if(t.value.trim().length<10)mal.push([t,'Contame un poco más qué necesitás.']);if(!n.value.trim())mal.push([n,'Falta tu nombre.']);if(!/^[\w.%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(m.value.trim()))mal.push([m,'Revisá el mail, así te puedo responder.']);
+ [t,n,m].forEach(x=>x.removeAttribute('aria-invalid'));if(mal.length){mal.forEach(x=>x[0].setAttribute('aria-invalid',true));st.textContent=mal[0][1];mal[0][0].focus();return}
+ const b=$('#cs');b.disabled=true;st.textContent='Enviando…';
+ try{const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n.value,email:m.value,subject:[ref&&'Algo como '+ref,temas()].filter(Boolean).join('. '),message:t.value,company_website:f.elements.company_website.value,form_started:desde})});const d=await r.json().catch(()=>({}));if(!r.ok||!d.ok)throw 0;
+  st.textContent='Mensaje enviado. Te respondo a '+m.value.trim()+'.';f.reset();window.referencia('');$$('#need button').forEach(x=>x.setAttribute('aria-pressed',false));try{sessionStorage.removeItem(KEY)}catch{}arma()}
+ catch{st.textContent='No se pudo enviar. Tu texto sigue acá: mandalo por WhatsApp con el botón de al lado.'}
+ b.disabled=false};
+}
 // ---------- Video ----------
 {
 const v=$('#vdlg'),m=v.querySelector('video');$('#vid').onclick=()=>{v.showModal();m.play().catch(()=>{})};

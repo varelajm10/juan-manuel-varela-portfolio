@@ -27,16 +27,26 @@ const html = [
   // Navegación
   ['Ir al contenido', 'Skip to content'],
   ['href="#inicio" aria-label="JMV, inicio"', 'href="#inicio" aria-label="JMV, home"'],
-  ['aria-label="Principal"><a href="#webs">Webs</a><a href="#tableros">Tableros</a><a href="#ia">IA</a><a href="#automatizacion">Automatización</a><a href="#apps">Apps</a><a href="#proyectos">Proyectos</a><a href="#contacto">Contacto</a>', 'aria-label="Main"><a href="#webs">Websites</a><a href="#tableros">Dashboards</a><a href="#ia">AI</a><a href="#automatizacion">Automation</a><a href="#apps">Apps</a><a href="#proyectos">Projects</a><a href="#contacto">Contact</a>'],
+  ['aria-label="Principal"><a href="#webs">Webs</a><a href="#tableros">Tableros</a><a href="#datos">Datos</a><a href="#ia">IA</a><a href="#automatizacion">Automatización</a><a href="#apps">Apps</a><a href="#proyectos">Proyectos</a><a class="cta" href="#contacto">Contacto</a>', 'aria-label="Main"><a href="#webs">Websites</a><a href="#tableros">Dashboards</a><a href="#datos">Data</a><a href="#ia">AI</a><a href="#automatizacion">Automation</a><a href="#apps">Apps</a><a href="#proyectos">Projects</a><a class="cta" href="#contacto">Contact</a>'],
   ['aria-label="Idioma"', 'aria-label="Language"'],
   ['aria-label="ES, español" aria-current="true"', 'aria-label="ES, español"'],
   ['aria-label="EN, English"', 'aria-label="EN, English" aria-current="true"'],
   ['aria-controls="menu" aria-label="Menú"', 'aria-controls="menu" aria-label="Menu"'],
-  ['id="menu" aria-label="Menú"><a href="#webs">Páginas web</a><a href="#tableros">Tableros</a><a href="#ia">Inteligencia artificial</a><a href="#automatizacion">Automatización</a><a href="#apps">Apps a medida</a><a href="#proyectos">Proyectos</a><a href="#sobre">Quién soy</a><a href="#contacto">Contacto</a>', 'id="menu" aria-label="Menu"><a href="#webs">Websites</a><a href="#tableros">Dashboards</a><a href="#ia">Artificial intelligence</a><a href="#automatizacion">Automation</a><a href="#apps">Custom apps</a><a href="#proyectos">Projects</a><a href="#sobre">About me</a><a href="#contacto">Contact</a>'],
+  ['id="menu" aria-label="Menú"><a href="#webs">Páginas web</a><a href="#tableros">Tableros</a><a href="#datos">Datos</a><a href="#ia">Inteligencia artificial</a><a href="#automatizacion">Automatización</a><a href="#apps">Apps a medida</a><a href="#proyectos">Proyectos</a><a href="#sobre">Quién soy</a><a href="#contacto">Contacto</a>', 'id="menu" aria-label="Menu"><a href="#webs">Websites</a><a href="#tableros">Dashboards</a><a href="#datos">Data</a><a href="#ia">Artificial intelligence</a><a href="#automatizacion">Automation</a><a href="#apps">Custom apps</a><a href="#proyectos">Projects</a><a href="#sobre">About me</a><a href="#contacto">Contact</a>'],
   // Portada
   ['<span>Tu idea,</span><span>funcionando.</span>', '<span>Your idea,</span><span>up and running.</span>'],
-  ['Soy Juan Manuel Varela. Hago páginas web, tableros, agentes de IA, automatizaciones y sistemas a medida. Acá abajo hay demos de cada cosa, para que las uses.', "I'm Juan Manuel Varela. I build websites, dashboards, AI agents, automations and custom software. There's a demo of each one below, ready for you to use."],
+  ['Soy Juan Manuel Varela. Hago webs, tableros, automatizaciones y sistemas con IA para empresas que quieren trabajar mejor.', "I'm Juan Manuel Varela. I build websites, dashboards, automations and AI-powered systems for companies that want to work better."],
   ['Probar las demos', 'Try the demos'],
+  ['¿Qué necesitás? Elegí y mirá cómo se arma.', 'What do you need? Pick one and watch it take shape.'],
+  ['>Una web<', '>A website<'], ['aria-pressed="false">Un tablero<', 'aria-pressed="false">A dashboard<'], ['>Ordenar datos<', '>Clean up data<'], ['aria-pressed="false">Un agente de IA<', 'aria-pressed="false">An AI agent<'], ['>Automatizar<', '>Automate<'], ['aria-pressed="false">Una app<', 'aria-pressed="false">An app<'],
+  // Datos
+  ['Planillas desordenadas, datos que sirven', 'Messy spreadsheets in, useful data out'],
+  ['Cinco archivos, cinco formatos y filas repetidas. Entran así y salen como una sola planilla. Esta no es una simulación: probala con un archivo tuyo.', "Five files, five formats and repeated rows go in. One clean sheet comes out. This one isn't a simulation: try it with a file of your own."],
+  ['Ordenar una planilla', 'Clean up a spreadsheet'], ['<h3>Entra así</h3>', '<h3>What goes in</h3>'], ['<h3>Sale así</h3>', '<h3>What comes out</h3>'],
+  ['aria-label="Archivos"', 'aria-label="Files"'], ['aria-label="Contenido del archivo"', 'aria-label="File contents"'],
+  ['Sacar las filas repetidas', 'Remove repeated rows'], ['type="button">Ordenar</button>', 'type="button">Clean up</button>'], ['Usar mi planilla', 'Use my spreadsheet'], ['Volver al ejemplo', 'Back to the sample'],
+  ['CSV o Excel. Tu archivo no sale de tu navegador: no me llega a mí ni a nadie.', "CSV or Excel. Your file never leaves your browser: it doesn't reach me or anyone else."],
+  ['Los archivos de ejemplo tienen datos inventados.', 'The sample files contain made-up data.'],
   ['Contame tu idea', 'Tell me your idea'],
   // Webs
   ['Páginas web con carácter', 'Websites with character'],
@@ -94,8 +104,8 @@ const html = [
   ['>Lo ves crecer<', '>You watch it grow<'], ['Construyo, pruebo y te muestro avances para ajustar a tiempo.', 'I build, test and show you progress, so we can adjust in time.'],
   ['>Queda andando<', '>It goes live<'], ['Lo pongo en marcha, lo documento y acompaño a quienes lo usan.', 'I launch it, document it and support the people who use it.'],
   // Quién soy
-  ['Programo, y además entiendo el negocio', 'I write code, and I understand the business'],
-  ['Pasé más de diez años en empresas grandes, del lado de quienes usan los sistemas. Por eso pregunto antes de programar.', "I spent over ten years at large companies, on the side of the people who use the systems. That's why I ask before I code."],
+  ['Primero viví el problema. Después aprendí a programarlo.', 'First I lived the problem. Then I learned to code the solution.'],
+  ['Pasé más de diez años en empresas, entre planillas, sistemas de gestión e informes que dependían de demasiado trabajo manual. Con el tiempo empecé a construir las herramientas que me hubiera gustado tener.', 'I spent over ten years inside companies, among spreadsheets, management systems and reports that relied on far too much manual work. Over time I started building the tools I wished I had.'],
   ['<b>Independiente</b><span>Software, automatización e IA</span><span>2024 a hoy</span>', '<b>Independent</b><span>Software, automation and AI</span><span>2024 to today</span>'],
   ['Analista senior, operación LATAM</span><span>2025 a 2026', 'Senior analyst, LATAM operations</span><span>2025 to 2026'],
   ['Analista senior de cartera y datos</span><span>2018 a 2024', 'Senior portfolio and data analyst</span><span>2018 to 2024'],
@@ -107,10 +117,12 @@ const html = [
   // Contacto
   ['¿Qué armamos?', "Let's build it"],
   ['aria-label="Qué necesitás"', 'aria-label="What you need"'],
-  ['>Una página web<', '>A website<'], ['>Un tablero<', '>A dashboard<'], ['>Un agente de IA<', '>An AI agent<'], ['>Automatizar algo<', '>Automate something<'], ['>Una app<', '>An app<'], ['>Todavía no sé<', '>Not sure yet<'],
-  ['Contámelo en dos líneas, si querés', 'Tell me in a couple of lines, if you like'],
+  ['>Una página web<', '>A website<'], ['>Automatizar algo<', '>Automate something<'], ['>Todavía no sé<', '>Not sure yet<'],
+  ['Empecemos por una sola cosa que te quite tiempo. Me mostrás cómo la hacen hoy, definimos el alcance y recién ahí construyo.', "Let's start with one thing that eats up your time. You show me how it's done today, we agree on the scope, and only then I build."],
+  ['aria-label="Quitar referencia"', 'aria-label="Remove reference"'],
+  ['¿Qué necesitás resolver?', 'What do you need to solve?'], ['for="cn">Nombre<', 'for="cn">Name<'], ['for="ce">Mail<', 'for="ce">Email<'], ['>Enviar mensaje<', '>Send message<'],
   ['Tengo un negocio de… y necesito…', 'I run a… and I need…'],
-  ['Mandar por WhatsApp', 'Send on WhatsApp'],
+  ['Mandarlo por WhatsApp', 'Send it on WhatsApp'],
   ['Buenos Aires, trabajo remoto', 'Buenos Aires, working remotely'],
   ['aria-label="Video de presentación"', 'aria-label="Introduction video"'],
   ['aria-label="Cerrar"', 'aria-label="Close"'],
@@ -197,7 +209,10 @@ const demos = [
   ["'Agenda del '+nom(D[d],{weekday:'long',day:'numeric'})", "'Schedule for '+nom(D[d],{weekday:'long',month:'short',day:'numeric'})"],
   ["'Recién reservado':'Confirmado'", "'Just booked':'Confirmed'"], ["{n:'Vos',yo:1}", "{n:'You',yo:1}"],
   // Contacto
-  ["'Hola Juan Manuel, vi tu página.'", "'Hi Juan Manuel, I saw your website.'"], ["' Me interesa: '", "' I am interested in: '"],
+  ["'Hola Juan Manuel, vi tu página.'", "'Hi Juan Manuel, I saw your website.'"], ["' Me interesa: '", "' I am interested in: '"], ["' Quiero algo como '", "' I want something like '"],
+  ["'Algo como '", "'Something like '"], ["'Ver la demo':'Probar las demos'", "'See the demo':'Try the demos'"],
+  ["'Contame un poco más qué necesitás.'", "'Tell me a bit more about what you need.'"], ["'Falta tu nombre.'", "'Your name is missing.'"], ["'Revisá el mail, así te puedo responder.'", "'Check the email address so I can reply.'"],
+  ["'Enviando…'", "'Sending…'"], ["'Mensaje enviado. Te respondo a '", "'Message sent. I will reply to '"], ["'No se pudo enviar. Tu texto sigue acá: mandalo por WhatsApp con el botón de al lado.'", "'It could not be sent. Your text is still here: send it on WhatsApp with the link next to the button.'"],
 ];
 
 const proyectos = [

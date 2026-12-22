@@ -1,6 +1,8 @@
 {
 /* ---------- La figura: 600 planillas que se reordenan. WebGL2 directo, sin librerías. ---------- */
-const cv=document.querySelector('#fig'), gl=cv.getContext('webgl2',{antialias:true,alpha:true,premultipliedAlpha:true});
+const cv=document.querySelector('#fig');
+cv.addEventListener('webglcontextlost',e=>{e.preventDefault();cv.style.display='none'});
+const gl=cv.getContext('webgl2',{antialias:true,alpha:true,premultipliedAlpha:true});
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
 if(gl){
 const N=600, TAU=Math.PI*2, F=14;
@@ -29,16 +31,20 @@ const forms=[
  (i,t,o)=>{const f=(i/100)|0,q=i%100,u=(q%10-4.5)*.3,v=((q/10|0)-4.5)*.3,h=1.52+Math.max(0,Math.sin(t*.6+f*1.05+R[i][0]*.6))**6*.1;o[3]=o[4]=o[5]=0;o[6]=1.12;o[7]=0;
   if(f<4){const a=f*Math.PI/2;o[0]=Math.cos(a)*u+Math.sin(a)*h;o[2]=-Math.sin(a)*u+Math.cos(a)*h;o[1]=v;o[4]=a}else{const s=f===4?1:-1;o[0]=u;o[1]=s*h;o[2]=v;o[3]=-s*Math.PI/2}},
  // 7 la resma: todo en su lugar
- (i,t,o)=>{const r=R[i];o[0]=(r[0]-.5)*.03;o[1]=-1.35+i*.0045;o[2]=(r[1]-.5)*.03;o[3]=-Math.PI/2;o[4]=0;o[5]=(r[2]-.5)*.03;o[6]=7;o[7]=0}
+ (i,t,o)=>{const r=R[i];o[0]=(r[0]-.5)*.03;o[1]=-1.35+i*.0045;o[2]=(r[1]-.5)*.03;o[3]=-Math.PI/2;o[4]=0;o[5]=(r[2]-.5)*.03;o[6]=7;o[7]=0},
+ // 8 registros que se emparejan; los dudosos quedan aparte
+ (i,t,o)=>{const p=i>>1,s=i&1,c=p%20,f=(p/20)|0,out=p%37===11,r=R[i];
+  o[0]=(c-9.5)*.27+(s-.5)*.05;o[1]=(7-f)*.35-(s-.5)*.05;o[2]=s*.07;o[3]=o[4]=o[5]=0;o[6]=1;o[7]=0;
+  if(out){o[2]+=1+r[0]*.9+s*.25;o[0]+=(s-.5)*.45;o[3]=Math.sin(t*.7+r[1]*6)*.4;o[4]=(s-.5)*.9;o[5]=Math.sin(t*.5+r[2]*6)*.4;o[6]=1.5;o[7]=1}}
 ];
 // inclinación, giro base, giro continuo y vaivén de cada figura
-const pose=[[.12,0,.05,0],[.1,-.42,0,.16],[.52,.6,.05,0],[.1,.3,.12,0],[.5,-.08,0,.16],[.08,.45,0,.12],[.5,.6,.16,0],[.48,.65,0,.25]];
+const pose=[[.12,0,.05,0],[.1,-.42,0,.16],[.52,.6,.05,0],[.1,.3,.12,0],[.5,-.08,0,.16],[.08,.45,0,.12],[.5,.6,.16,0],[.48,.65,0,.25],[.08,-.42,0,.14]];
 // luces: principal, contraluz
-const lights=[['#bff4ea','#ff6f91'],['#fff6dc','#ff9d2e'],['#e3ecff','#4f7bff'],['#ffe3f6','#a05cff'],['#ffe6d6','#ff5a3c'],['#fff0ee','#ff6f91'],['#d6fff4','#28b7ff'],['#f2fff8','#35d0c0']];
-const fit=[.86,.86,.86,1,.84,.84,.86,.9];
-const deep=['#06262a','#b98313','#1b3fae','#4a1a5e','#8a1f12','#c9788c','#07343a','#0b4a4f'];
-const marks=['#ffffff','#c9301c','#ffd24a','#ff7ac0','#ffcf4a','#b3123f','#ffffff','#ffffff'];
-const marks2=['#ffffff','#0e5a60','#ffffff','#ffffff','#ffffff','#ffffff','#ffffff','#ffffff'];
+const lights=[['#bff4ea','#ff6f91'],['#fff6dc','#ff9d2e'],['#e3ecff','#4f7bff'],['#ffe3f6','#a05cff'],['#ffe6d6','#ff5a3c'],['#fff0ee','#ff6f91'],['#d6fff4','#28b7ff'],['#f2fff8','#35d0c0'],['#d3e2da','#0f7f69']];
+const fit=[.86,.86,.86,1,.84,.84,.86,.9,.84];
+const deep=['#06262a','#b98313','#1b3fae','#4a1a5e','#8a1f12','#c9788c','#07343a','#0b4a4f','#2f8271'];
+const marks=['#ffffff','#c9301c','#ffd24a','#ff7ac0','#ffcf4a','#b3123f','#ffffff','#ffffff','#ff8a1f'];
+const marks2=['#ffffff','#0e5a60','#ffffff','#ffffff','#ffffff','#ffffff','#ffffff','#ffffff','#ffffff'];
 const rgb=h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16)/255);
 const L=lights.map(p=>p.map(rgb)),D=deep.map(rgb),M=marks.map(rgb),M2=marks2.map(rgb);
 
@@ -77,7 +83,7 @@ gl.enable(gl.DEPTH_TEST);
 
 let vw,vh,dpr;const size=()=>{vw=innerWidth;vh=innerHeight;dpr=Math.min(devicePixelRatio||1,1.75);cv.width=vw*dpr;cv.height=vh*dpr;gl.viewport(0,0,cv.width,cv.height)};
 addEventListener('resize',()=>{size();kick()});size();
-const stops=[...document.querySelectorAll('[data-f]')].map(el=>({el,f:+el.dataset.f,x:+el.dataset.x,a:+(el.dataset.a??1)}));
+const stops=[...document.querySelectorAll('[data-x]')].map(el=>({el,f:+el.dataset.f,x:+el.dataset.x,a:+(el.dataset.a??1)}));
 const quat=(x,y,z,q)=>{const a=Math.cos(x/2),b=Math.sin(x/2),c=Math.cos(y/2),d=Math.sin(y/2),e=Math.cos(z/2),f=Math.sin(z/2);// Y·X·Z
  q[0]=b*c*e+a*d*f;q[1]=a*d*e-b*c*f;q[2]=a*c*f-b*d*e;q[3]=a*c*e+b*d*f};
 const A=new Float64Array(8),B=new Float64Array(8),qa=[0,0,0,1],qb=[0,0,0,1],m3=(a,b,t)=>a.map((v,i)=>mix(v,b[i],t));
@@ -89,9 +95,15 @@ function where(){const mid=vh/2;let i=0,r=stops.map(s=>s.el.getBoundingClientRec
  // cada parada se sostiene dentro de su sección y cambia cerca del borde
  for(i=0;i<r.length-1;i++){const e=r[i].bottom;if(mid<e+vh*.3)return i+ss(-vh*.3,vh*.3,mid-e)}
  return r.length-1}
+// En la portada la figura se puede cambiar: window.figura.forma(n)
+const H={de:0,a:0,t:1,sig:null};
+window.figura={forma(f){if(H.t<1){H.sig=f;return}if(f===H.a)return;H.de=H.a;H.a=f;H.t=0;kick()}};
+let dt=0;
 function draw(){
  const goal=where();cur=cur===null||calm.matches||Math.abs(goal-cur)>2.5?goal:cur+(goal-cur)*.14;if(Math.abs(goal-cur)<.0005)cur=goal;
- const i0=Math.min(Math.floor(cur),stops.length-1),i1=Math.min(i0+1,stops.length-1),t=cur-i0,a=stops[i0],b=stops[i1];
+ const i0=Math.min(Math.floor(cur),stops.length-1),i1=Math.min(i0+1,stops.length-1);let t=cur-i0,a=stops[i0],b=stops[i1];const hero=i0===0;
+ if(hero){if(calm.matches)H.t=1;if(t<.002&&H.t<1){H.t=Math.min(1,H.t+dt/1.7);a={...stops[0],f:H.de};b={...stops[0],f:H.a};t=ss(0,1,H.t);if(H.t===1&&H.sig!==null){const f=H.sig;H.sig=null;window.figura.forma(f)}}else{H.t=1;a={...stops[0],f:H.a}}}
+ const fondo=(s)=>hero&&s.el===stops[0].el?0:s.f;
  const al=mix(a.a,b.a,t);let op=ss(.15,.95,al);if(vw<=760){const e=stops[Math.round(cur)].el.querySelector('h1,h2');if(e)op*=mix(.14,1,ss(.14,.4,e.getBoundingClientRect().top/vh))}cv.style.opacity=op;if(al<.15)return goal!==cur;
  px+=(mx-px)*.06;py+=(my-py)*.06;
  const same=a.f===b.f,fa=forms[a.f],fb=forms[b.f];
@@ -108,11 +120,11 @@ function draw(){
  gl.uniformMatrix3fv(U.G,false,[cy,sx*sy,-cx*sy,0,cx,sx,sy,-sx*cy,cx*cy]);
  const asp=vw/vh,phone=vw<=760,hh=2.838,hw=hh*asp;
  const S=phone?Math.min(.5,hw/2.9):Math.min(.92,hw/5.2);
- gl.uniform3f(U.O,phone?0:mix(a.x,b.x,t)*hw,phone?hh*.44:0,0);gl.uniform1f(U.S,S*mix(fit[a.f],fit[b.f],t)*(phone?mix(a.f?1:.8,b.f?1:.8,t):1));gl.uniform1f(U.A,asp);
+ gl.uniform3f(U.O,phone?0:mix(a.x,b.x,t)*hw,phone?hh*.44:0,0);gl.uniform1f(U.S,S*mix(fit[a.f],fit[b.f],t)*(phone?mix(a.f?1:.8,b.f?1:.8,t):hero?mix(.9,b.el===stops[0].el?.9:1,t):1));gl.uniform1f(U.A,asp);
  const loose=f=>f===0?1:f===7||f===2?0:.12;gl.uniform1f(U.W,mix(loose(a.f),loose(b.f),t)+(same?0:Math.sin(t*Math.PI)*.6));
- gl.uniform3fv(U.la,m3(L[a.f][0],L[b.f][0],t));gl.uniform3fv(U.lb,m3(L[a.f][1],L[b.f][1],t));gl.uniform3fv(U.bg,m3(D[a.f],D[b.f],t));gl.uniform3fv(U.m2,m3(M2[a.f],M2[b.f],t));gl.uniform3fv(U.mk,m3(M[a.f],M[b.f],t));
+ gl.uniform3fv(U.la,m3(L[a.f][0],L[b.f][0],t));gl.uniform3fv(U.lb,m3(L[a.f][1],L[b.f][1],t));gl.uniform3fv(U.bg,m3(D[fondo(a)],D[fondo(b)],t));gl.uniform3fv(U.m2,m3(M2[a.f],M2[b.f],t));gl.uniform3fv(U.mk,m3(M[a.f],M[b.f],t));
  gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,18,N);return true}
-function loop(n){raf=0;const d=Math.min(.05,(n-last)/1000);last=n;if(!calm.matches)T+=d;const go=draw();if(go&&!calm.matches&&!document.hidden&&!window.__hold)kick()}
+function loop(n){raf=0;const d=Math.min(.05,(n-last)/1000);last=n;dt=d;if(!calm.matches)T+=d;const go=draw();if(go&&!calm.matches&&!document.hidden&&!window.__hold)kick()}
 function kick(){if(!raf&&!window.__hold)raf=requestAnimationFrame(loop)}
 for(const e of['scroll','visibilitychange'])addEventListener(e,kick,{passive:true});document.addEventListener('toggle',kick,true);
 window.__shot=t=>{T=t;cur=null;draw()};

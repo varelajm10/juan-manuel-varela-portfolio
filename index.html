@@ -158,16 +158,17 @@
 <canvas id="fig" aria-hidden="true"></canvas>
 <a class="skip" href="#webs">Ir al contenido</a>
 <header class="top"><a class="logo" href="#inicio" aria-label="JMV, inicio">JMV</a>
-<nav class="links" aria-label="Principal"><a href="#webs">Webs</a><a href="#tableros">Tableros</a><a href="#ia">IA</a><a href="#automatizacion">Automatización</a><a href="#apps">Apps</a><a href="#proyectos">Proyectos</a><a href="#contacto">Contacto</a></nav>
+<nav class="links" aria-label="Principal"><a href="#webs">Webs</a><a href="#tableros">Tableros</a><a href="#datos">Datos</a><a href="#ia">IA</a><a href="#automatizacion">Automatización</a><a href="#apps">Apps</a><a href="#proyectos">Proyectos</a><a class="cta" href="#contacto">Contacto</a></nav>
 <div class="lang" role="group" aria-label="Idioma"><a href="/" lang="es" hreflang="es" aria-label="ES, español" aria-current="true"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#74acdf" d="M0 0h30v20H0z"/><path fill="#fff" d="M0 6.7h30v6.6H0z"/><circle cx="15" cy="10" r="2.1" fill="#f6b40e"/></svg>ES</a><a href="/en/" lang="en" hreflang="en" aria-label="EN, English"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#fff" d="M0 0h30v20H0z"/><path stroke="#b22234" stroke-width="1.54" d="M0 .77h30M0 3.85h30M0 6.92h30M0 10h30M0 13.08h30M0 16.15h30M0 19.23h30"/><path fill="#3c3b6e" d="M0 0h13v10.8H0z"/><path stroke="#fff" stroke-width="1" stroke-dasharray="1 1.6" d="M1.5 2.2h10M1.5 5.4h10M1.5 8.6h10"/></svg>EN</a></div>
 <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Menú"><i></i><i></i></button></header>
-<nav class="menu" id="menu" aria-label="Menú"><a href="#webs">Páginas web</a><a href="#tableros">Tableros</a><a href="#ia">Inteligencia artificial</a><a href="#automatizacion">Automatización</a><a href="#apps">Apps a medida</a><a href="#proyectos">Proyectos</a><a href="#sobre">Quién soy</a><a href="#contacto">Contacto</a></nav>
+<nav class="menu" id="menu" aria-label="Menú"><a href="#webs">Páginas web</a><a href="#tableros">Tableros</a><a href="#datos">Datos</a><a href="#ia">Inteligencia artificial</a><a href="#automatizacion">Automatización</a><a href="#apps">Apps a medida</a><a href="#proyectos">Proyectos</a><a href="#sobre">Quién soy</a><a href="#contacto">Contacto</a></nav>
 
 <main>
-<section class="hero" id="inicio" data-f="0" data-x=".55"><div class="w">
+<section class="hero" id="inicio" data-f="0" data-x=".62"><div class="w">
  <h1><span>Tu idea,</span><span>funcionando.</span></h1>
- <p>Soy Juan Manuel Varela. Hago páginas web, tableros, agentes de IA, automatizaciones y sistemas a medida. Acá abajo hay demos de cada cosa, para que las uses.</p>
- <div class="act"><a class="btn" href="#webs">Probar las demos</a><a class="txt" href="#contacto">Contame tu idea</a></div>
+ <p>Soy Juan Manuel Varela. Hago webs, tableros, automatizaciones y sistemas con IA para empresas que quieren trabajar mejor.</p>
+ <div class="pick"><p id="pq">¿Qué necesitás? Elegí y mirá cómo se arma.</p><div class="chips" id="elige" role="group" aria-labelledby="pq"><button data-f="1" data-ir="demo-webs" aria-pressed="false">Una web</button><button data-f="2" data-ir="demo-tablero" aria-pressed="false">Un tablero</button><button data-f="8" data-ir="demo-datos" aria-pressed="false">Ordenar datos</button><button data-f="3" data-ir="demo-ia" aria-pressed="false">Un agente de IA</button><button data-f="4" data-ir="demo-auto" aria-pressed="false">Automatizar</button><button data-f="5" data-ir="demo-app" aria-pressed="false">Una app</button></div></div>
+ <div class="act"><a class="btn" id="heroir" href="#webs">Probar las demos</a><a class="txt" href="#contacto">Contame tu idea</a></div>
 </div></section>
 
 <section class="cap light" id="webs" style="--bg:var(--ochre)">
@@ -190,6 +191,19 @@
    <div><h3>Por rubro. Tocá uno para filtrar</h3><div class="hb" id="hb"></div></div></div>
    <details><summary>Ver los números en tabla</summary><table id="tab"></table></details>
   </div><p class="note">Datos inventados para la demostración.</p>
+ </div>
+</section>
+
+<section class="cap light" id="datos" style="--bg:var(--mint)">
+ <div class="w head" data-f="8" data-x=".5"><div class="t"><h2>Planillas desordenadas, datos que sirven</h2><p>Cinco archivos, cinco formatos y filas repetidas. Entran así y salen como una sola planilla. Esta no es una simulación: probala con un archivo tuyo.</p><a class="btn" href="#demo-datos" style="--on:var(--mint)">Ordenar una planilla</a></div></div>
+ <div class="w demo" id="demo-datos" data-f="8" data-x=".5" data-a="0">
+  <div class="panel datos" id="dzone">
+   <div class="din"><h3>Entra así</h3><div class="files" id="df" role="group" aria-label="Archivos"></div><pre id="draw" tabindex="0" role="region" aria-label="Contenido del archivo"></pre>
+    <label class="dup"><input type="checkbox" id="ddup" checked> Sacar las filas repetidas</label>
+    <div class="act"><button class="btn" id="dgo" type="button">Ordenar</button><label class="up">Usar mi planilla<input type="file" id="dfile" accept=".csv,.tsv,.txt,.xlsx" multiple></label><button class="lk" id="dback" type="button" hidden>Volver al ejemplo</button></div>
+    <p class="priv">CSV o Excel. Tu archivo no sale de tu navegador: no me llega a mí ni a nadie.</p></div>
+   <div class="dsal"><h3>Sale así</h3><p id="dst" aria-live="polite"></p><div id="dout"></div></div>
+  </div><p class="note">Los archivos de ejemplo tienen datos inventados.</p>
  </div>
 </section>
 
@@ -230,19 +244,23 @@
 
 <section class="quiet" id="sobre" style="--bg:var(--ink)" data-f="7" data-x="1.5" data-a="0"><div class="w me2">
  <img src="/juan.jpg" alt="Juan Manuel Varela" width="720" height="720" loading="lazy">
- <div><h2>Programo, y además entiendo el negocio</h2>
- <p>Pasé más de diez años en empresas grandes, del lado de quienes usan los sistemas. Por eso pregunto antes de programar.</p>
+ <div><h2>Primero viví el problema. Después aprendí a programarlo.</h2>
+ <p>Pasé más de diez años en empresas, entre planillas, sistemas de gestión e informes que dependían de demasiado trabajo manual. Con el tiempo empecé a construir las herramientas que me hubiera gustado tener.</p>
  <ul class="jobs"><li><b>Independiente</b><span>Software, automatización e IA</span><span>2024 a hoy</span></li><li><b>DACAS</b><span>Analista senior, operación LATAM</span><span>2025 a 2026</span></li><li><b>Saputo</b><span>Analista senior de cartera y datos</span><span>2018 a 2024</span></li><li><b>XCMG, CNH Capital</b><span>Analista de procesos y cuentas</span><span>2016 a 2018</span></li><li><b>CCU Argentina</b><span>Analista de reportes</span><span>2014 a 2016</span></li></ul>
  <p>Python, SQL, React, FastAPI, Power BI, Excel y VBA, SAP, Odoo, Claude y Gemini. Administración de Empresas en la UAI (tesis en elaboración), Python en la UTN, cursos de Anthropic Academy y Google. Inglés B2.</p>
  <div class="act" style="margin-top:22px"><button class="btn" id="vid">Ver el video</button><a class="txt" href="/cv-juan-manuel-varela.pdf" download="CV-Juan-Manuel-Varela.pdf">Descargar CV</a><a class="txt" href="/cv-juan-manuel-varela-en.pdf" download="CV-Juan-Manuel-Varela-EN.pdf" lang="en">CV in English</a></div></div>
 </div></section>
 
 <section id="contacto" style="--bg:radial-gradient(60vw 70vh at 80% 45%,#14777a 0,#14777a00 70%),var(--petrol)" data-f="7" data-x=".55"><div class="w">
- <div class="t"><h2>¿Qué armamos?</h2>
+ <form class="t" id="cf" novalidate><h2>¿Qué armamos?</h2>
+ <p class="ofer">Empecemos por una sola cosa que te quite tiempo. Me mostrás cómo la hacen hoy, definimos el alcance y recién ahí construyo.</p>
+ <p class="ctx" id="ctx" hidden><span></span><button type="button" aria-label="Quitar referencia">×</button></p>
  <div class="chips" id="need" role="group" aria-label="Qué necesitás"><button aria-pressed="false">Una página web</button><button aria-pressed="false">Un tablero</button><button aria-pressed="false">Un agente de IA</button><button aria-pressed="false">Automatizar algo</button><button aria-pressed="false">Una app</button><button aria-pressed="false">Todavía no sé</button></div>
- <h3><label for="idea">Contámelo en dos líneas, si querés</label></h3><textarea id="idea" maxlength="600" placeholder="Tengo un negocio de… y necesito…"></textarea>
- <div class="act"><a class="btn" id="wa" href="https://wa.me/5491130691984">Mandar por WhatsApp</a><a class="txt" href="mailto:juan@jmvarela.dev">juan@jmvarela.dev</a></div></div>
- <footer class="foot"><span>+54 9 11 3069-1984</span><span>Buenos Aires, trabajo remoto</span><a href="https://www.linkedin.com/in/juan-m-varela1984">LinkedIn</a><a href="https://github.com/varelajm10">GitHub</a></footer>
+ <div class="campos"><label class="full" for="idea">¿Qué necesitás resolver?<textarea id="idea" name="message" maxlength="1500" placeholder="Tengo un negocio de… y necesito…"></textarea></label>
+ <label for="cn">Nombre<input id="cn" name="name" autocomplete="name" maxlength="80"></label><label for="ce">Mail<input id="ce" name="email" type="email" autocomplete="email" maxlength="254"></label>
+ <div class="hp" aria-hidden="true"><label>Website<input name="company_website" tabindex="-1" autocomplete="off"></label></div></div>
+ <div class="act"><button class="btn" id="cs">Enviar mensaje</button><a class="txt" id="wa" href="https://wa.me/5491130691984">Mandarlo por WhatsApp</a></div><p class="cst" id="cst" role="status"></p></form>
+ <footer class="foot"><a href="mailto:juan@jmvarela.dev">juan@jmvarela.dev</a><span>+54 9 11 3069-1984</span><span>Buenos Aires, trabajo remoto</span><a href="https://www.linkedin.com/in/juan-m-varela1984">LinkedIn</a><a href="https://github.com/varelajm10">GitHub</a></footer>
 </div></section>
 </main>
 <dialog id="vdlg" aria-label="Video de presentación"><button class="close" aria-label="Cerrar">×</button><video controls playsinline preload="none" poster="/media/jmv-institucional-poster.jpg" style="display:block;width:100%"><source src="/media/jmv-institucional.mp4" type="video/mp4"><track kind="captions" src="/media/jmv-institucional-es.vtt" srclang="es" label="Español" default></video></dialog>
@@ -250,5 +268,6 @@
 <script src="/figura.js" defer></script>
 <script src="/demos.js" defer></script>
 <script src="/proyectos.js" defer></script>
+<script src="/datos.js" defer></script>
 </body>
 </html>

@@ -53,7 +53,7 @@ const ver=k=>{tiles.innerHTML=PROYECTOS.map((p,i)=>k!=='todo'&&!p.tipo.includes(
 filt.onclick=e=>{const b=e.target.closest('button');if(b){press(filt,b);ver(b.dataset.t)}};
 tiles.onclick=e=>{const b=e.target.closest('.tile');if(!b)return;const p=PROYECTOS[b.dataset.i];
  if(p.ir){if(p.sitio)verSitio(p.sitio);document.getElementById(p.ir).scrollIntoView();return}
- dlg.innerHTML=`<button class="close" aria-label="Cerrar">×</button><div class="art" style="background:${p.b}">${p.img?`<img src="${p.img}" alt="Pantalla de ${p.n}">`:svg(p.a)}</div><div class="c"><h3 id="dt">${p.n}</h3><dl><div><dt>El problema</dt><dd>${p.p}</dd></div><div><dt>Qué hace</dt><dd>${p.q}</dd></div><div><dt>${p.e}</dt><dd>${p.d}</dd></div></dl><div class="act"><a class="btn" href="#contacto">Quiero algo así</a>${(p.l||[]).map(l=>`<a class="txt" href="${l[1]}">${l[0]}</a>`).join('')}</div></div>`;dlg.showModal()};
-dlg.onclick=e=>{if(e.target===dlg||e.target.closest('.close')||e.target.closest('a[href^="#"]'))dlg.close()};
+ dlg.innerHTML=`<button class="close" aria-label="Cerrar">×</button><div class="art" style="background:${p.b}">${p.img?`<img src="${p.img}" alt="Pantalla de ${p.n}">`:svg(p.a)}</div><div class="c"><h3 id="dt">${p.n}</h3><dl><div><dt>El problema</dt><dd>${p.p}</dd></div><div><dt>Qué hace</dt><dd>${p.q}</dd></div><div><dt>${p.e}</dt><dd>${p.d}</dd></div></dl><div class="act"><a class="btn" href="#contacto" data-ref>Quiero algo así</a>${(p.l||[]).map(l=>`<a class="txt" href="${l[1]}">${l[0]}</a>`).join('')}</div></div>`;dlg.showModal()};
+dlg.onclick=e=>{if(e.target.closest('[data-ref]'))window.referencia(dlg.querySelector('h3').textContent);if(e.target===dlg||e.target.closest('.close')||e.target.closest('a[href^="#"]'))dlg.close()};
 ver('todo');
 }
