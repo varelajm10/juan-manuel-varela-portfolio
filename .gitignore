@@ -27,3 +27,7 @@ dist-ssr
 *.sw?
 .vercel
 
+
+# Versión en inglés, generada por scripts/en.mjs
+/en/
+/public/en/

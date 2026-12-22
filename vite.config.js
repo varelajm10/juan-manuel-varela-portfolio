@@ -12,6 +12,8 @@ export default defineConfig({
     outDir: 'dist',
     sourcemap: false,
     minify: 'esbuild',
+    // Español en / e inglés en /en/ (lo genera scripts/en.mjs)
+    rollupOptions: { input: ['index.html', 'en/index.html'] },
   },
 });
 

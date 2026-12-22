@@ -4,7 +4,10 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "i18n": "node scripts/en.mjs",
+    "predev": "npm run i18n",
     "dev": "vite",
+    "prebuild": "npm run i18n",
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview"

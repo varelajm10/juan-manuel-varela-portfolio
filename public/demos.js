@@ -121,7 +121,7 @@ $('#book').onclick=()=>{occ[d][h]={n:'Vos',yo:1};const j=h;h=-1;ver(j)};ver();
 // ---------- Contacto ----------
 {
 const t=$('#idea'),KEY='jmv-idea';try{t.value=sessionStorage.getItem(KEY)||''}catch{}
-const arma=()=>{const q=$$('#need [aria-pressed=true]').map(b=>b.textContent.toLowerCase());let m='Hola Juan Manuel, vi tu página.';if(q.length)m+=' Me interesa: '+q.join(', ')+'.';if(t.value.trim())m+=' '+t.value.trim();$('#wa').href='https://wa.me/5491130691984?text='+encodeURIComponent(m)};
+const arma=()=>{const q=$$('#need [aria-pressed=true]').map(b=>b.textContent[0].toLowerCase()+b.textContent.slice(1));let m='Hola Juan Manuel, vi tu página.';if(q.length)m+=' Me interesa: '+q.join(', ')+'.';if(t.value.trim())m+=' '+t.value.trim();$('#wa').href='https://wa.me/5491130691984?text='+encodeURIComponent(m)};
 $('#need').onclick=e=>{const b=e.target.closest('button');if(b){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');arma()}};
 t.oninput=()=>{try{sessionStorage.setItem(KEY,t.value)}catch{}arma()};arma();
 }
@@ -131,3 +131,6 @@ t.oninput=()=>{try{sessionStorage.setItem(KEY,t.value)}catch{}arma()};arma();
 const v=$('#vdlg'),m=v.querySelector('video');$('#vid').onclick=()=>{v.showModal();m.play().catch(()=>{})};
 v.onclick=e=>{if(e.target===v||e.target.closest('.close'))v.close()};v.addEventListener('close',()=>m.pause());
 }
+
+// ---------- Idioma: conserva la sección al cambiar ----------
+$$('.lang a').forEach(a=>a.addEventListener('click',()=>{const s=$$('main>section[id]').filter(s=>s.getBoundingClientRect().top<innerHeight/2).pop();if(s&&s.id!=='inicio')a.href=a.getAttribute('href').split('#')[0]+'#'+s.id}));
