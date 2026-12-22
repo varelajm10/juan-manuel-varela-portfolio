@@ -34,7 +34,7 @@ const html = [
   ['aria-controls="menu" aria-label="Menú"', 'aria-controls="menu" aria-label="Menu"'],
   ['id="menu" aria-label="Menú"><a href="#webs">Páginas web</a><a href="#tableros">Tableros</a><a href="#datos">Datos</a><a href="#ia">Inteligencia artificial</a><a href="#automatizacion">Automatización</a><a href="#apps">Apps a medida</a><a href="#proyectos">Proyectos</a><a href="#sobre">Quién soy</a><a href="#contacto">Contacto</a>', 'id="menu" aria-label="Menu"><a href="#webs">Websites</a><a href="#tableros">Dashboards</a><a href="#datos">Data</a><a href="#ia">Artificial intelligence</a><a href="#automatizacion">Automation</a><a href="#apps">Custom apps</a><a href="#proyectos">Projects</a><a href="#sobre">About me</a><a href="#contacto">Contact</a>'],
   // Portada
-  ['<span>Tu idea,</span><span>funcionando.</span>', '<span>Your idea,</span><span>up and running.</span>'],
+  ['<span>Tu idea,</span> <span>funcionando.</span>', '<span>Your idea,</span> <span>up and running.</span>'],
   ['Soy Juan Manuel Varela. Hago webs, tableros, automatizaciones y sistemas con IA para empresas que quieren trabajar mejor.', "I'm Juan Manuel Varela. I build websites, dashboards, automations and AI-powered systems for companies that want to work better."],
   ['Probar las demos', 'Try the demos'],
   ['¿Qué necesitás? Elegí y mirá cómo se arma.', 'What do you need? Pick one and watch it take shape.'],
